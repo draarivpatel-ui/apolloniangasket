@@ -1,0 +1,13 @@
+{
+  "name": "apolloniangasket-innovart-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency offline Apollonian circle packing and laser-cut SVG studio for InnovArt 2027",
+  "scripts": {
+    "test": "node --test tests/apolloniangasket.test.mjs",
+    "check": "node tools/check-syntax.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "UNLICENSED"
+}
