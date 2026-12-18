@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApollonianGasket - InnovArt 2027</title>
+  <meta name="description" content="Offline exact Apollonian circle packing and laser-cut SVG studio for InnovArt 2027.">
+  <meta name="theme-color" content="#0d1726">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="src/apolloniangasket_engine.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#studioMain">Skip to studio</a>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">InnovArt 2027 - January 2, 2027</p>
+      <h1>ApollonianGasket</h1>
+      <p class="subtitle">Exact Descartes circle packing, integer Diophantine parent-triple arithmetic, fractal scaling analysis, and layered laser-cut SVG export. Fully offline and dependency free.</p>
+    </div>
+    <button type="button" id="themeToggle" class="ghost-button" aria-label="Toggle light and dark theme">Toggle theme</button>
+  </header>
+
+  <main id="studioMain" class="studio-grid">
+    <section class="panel controls-panel" aria-labelledby="controlsTitle">
+      <h2 id="controlsTitle">Geometry controls</h2>
+      <div class="control-stack">
+        <label for="presetSelect">Apollonian preset</label>
+        <select id="presetSelect"></select>
+
+        <div class="range-row">
+          <label for="outerDiameter">Outer diameter <output id="outerDiameterOut" for="outerDiameter">240 mm</output></label>
+          <input id="outerDiameter" type="range" min="60" max="400" step="1" value="240">
+        </div>
+
+        <div class="range-row">
+          <label for="maxCircles">Circle count <output id="maxCirclesOut" for="maxCircles">1200</output></label>
+          <input id="maxCircles" type="range" min="50" max="1200" step="10" value="1200">
+        </div>
+
+        <div class="range-row">
+          <label for="minRadius">Minimum radius <output id="minRadiusOut" for="minRadius">0.05 mm</output></label>
+          <input id="minRadius" type="range" min="0" max="1.5" step="0.01" value="0.05">
+        </div>
+
+        <div class="number-grid">
+          <label for="kerfInput">Laser kerf mm
+            <input id="kerfInput" type="number" min="0" max="1" step="0.01" value="0.2">
+          </label>
+          <label for="webInput">Minimum web mm
+            <input id="webInput" type="number" min="0" max="4" step="0.05" value="0.8">
+          </label>
+        </div>
+
+        <label for="paletteSelect">Canvas palette</label>
+        <select id="paletteSelect">
+          <option value="depth">Depth Gradient</option>
+          <option value="mod24">Curvature Modulo-24 Arithmetic</option>
+          <option value="engraving">Monotone Engraving</option>
+          <option value="stained">Stained Glass</option>
+        </select>
+
+        <label class="check-row" for="labelToggle">
+          <input id="labelToggle" type="checkbox" checked>
+          Show integer curvature labels
+        </label>
+      </div>
+
+      <h2>Generation scrubber</h2>
+      <div class="range-row">
+        <label for="depthScrubber">Visible depth <output id="depthOut" for="depthScrubber">all</output></label>
+        <input id="depthScrubber" type="range" min="0" max="1" step="1" value="1">
+      </div>
+
+      <h2>Exports and workspace</h2>
+      <div class="button-grid">
+        <button type="button" id="downloadSvg">Layered SVG</button>
+        <button type="button" id="downloadCsv">CSV geometry</button>
+        <button type="button" id="downloadMd">Markdown brief</button>
+        <button type="button" id="downloadJson">Workspace JSON</button>
+        <button type="button" id="printButton" class="secondary-button">Print</button>
+      </div>
+      <label class="file-row" for="importJson">
+        Import workspace JSON
+        <input id="importJson" type="file" accept=".json,application/json">
+      </label>
+      <button type="button" id="resetAutosave" class="ghost-button wide-button">Reset autosaved settings</button>
+      <p id="status" class="status" role="status" aria-live="polite">Loading exact geometry engine.</p>
+    </section>
+
+    <section class="panel canvas-panel" aria-labelledby="packingTitle">
+      <div class="panel-heading">
+        <h2 id="packingTitle">Interactive Apollonian packing</h2>
+        <p>Hover or click a circle for curvature, physical radius, generation, and tangency residual. Keyboard: left and right scrub depth, up and down inspect circles.</p>
+      </div>
+      <div class="canvas-wrap large-canvas">
+        <canvas id="packingCanvas" tabindex="0" aria-label="Interactive Apollonian circle packing canvas"></canvas>
+      </div>
+      <div id="inspector" class="inspector" aria-live="polite">No circle selected. Move across the gasket to inspect it.</div>
+    </section>
+
+    <section class="panel analysis-panel" aria-labelledby="analysisTitle">
+      <h2 id="analysisTitle">Fractal scaling and area convergence</h2>
+      <div class="canvas-wrap chart-canvas">
+        <canvas id="scalingCanvas" aria-label="Log-log curvature scaling and area convergence chart"></canvas>
+      </div>
+      <h2>Exact audit</h2>
+      <dl id="metricsList" class="metrics-list"></dl>
+      <p class="fine-print">The empirical scaling fit is computed from the generated finite prefix. It approaches the Apollonian Hausdorff dimension 1.30568 as the circle count grows.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ApollonianGasket uses exact Vieta reflection for curvature and complex curvature-center reflection for position. No network resource is required.</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This studio needs JavaScript for exact geometry generation, but it has no external dependencies.</div>
+  </noscript>
+</body>
+</html>
